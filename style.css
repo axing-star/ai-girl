@@ -1,0 +1,640 @@
+/* =========================================
+   1. 全局变量与基础重置 (Global & Reset)
+   ========================================= */
+:root {
+    --primary-color: #4080ff;      /* 品牌主色调 (蓝) */
+    --bg-color: #f5f6fa;           /* 页面背景色 (浅灰) */
+    --text-main: #333333;          /* 主要文字颜色 */
+    --text-sub: #666666;           /* 次要文字颜色 */
+    --white: #ffffff;              /* 纯白 */
+    --border-color: #e6e6e6;       /* 边框颜色 */
+    --price-red: #ff4d4f;          /* 价格强调色 (红) */
+    --accent-orange: #ff6a00;      /* 装饰强调色 (橙) */
+}
+
+* {
+    box-sizing: border-box; /* 包含内边距和边框在宽度内 */
+    -webkit-tap-highlight-color: transparent; /* 移除移动端点击高亮背景 */
+}
+
+body {
+    margin: 0;
+    padding: 0 0 100px 0; /* 底部留白，防止内容被底部固定栏遮挡 */
+    background: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-main);
+    max-width: 600px; /* 限制PC端浏览时的最大宽度，模拟手机效果 */
+    margin: 0 auto;   /* 居中显示 */
+}
+
+/* =========================================
+   新版蓝色头部卡片样式
+   ========================================= */
+.shop-header-card {
+    /* 核心：蓝色渐变背景 */
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    /* 如果想要更深一点的蓝，可以用下面这行代替上面那行 */
+    /* background: linear-gradient(135deg, #42a1ff, #2872fa); */
+
+    margin: 10px;
+    border-radius: 12px;
+    padding: 20px;
+    color: #fff; /* 文字全白 */
+    position: relative;
+    box-shadow: 0 4px 15px rgba(66, 161, 255, 0.4); /* 蓝色投影 */
+    overflow: hidden; /* 防止内容溢出圆角 */
+}
+
+.shop-header-content {
+    display: flex;
+    align-items: flex-start; /* 顶部对齐 */
+    position: relative;
+}
+
+/* --- 左侧 Logo --- */
+.shop-logo-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.2); /* 半透明白底 */
+    border: 2px solid #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0; /* 防止被挤压 */
+}
+
+/* --- 中间信息区 --- */
+.shop-info-box {
+    flex: 1;
+    margin-top: -2px; /* 微调对齐 */
+}
+
+.shop-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.shop-sub-row {
+    font-size: 12px;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.shop-badge-list {
+    font-size: 11px;
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+.badge-row {
+    display: flex;
+    align-items: center;
+}
+
+.badge-icon {
+    margin-right: 4px;
+    font-weight: bold;
+}
+
+/* --- 右上角按钮 --- */
+.header-search-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #fff;
+    color: #2872fa; /* 蓝色文字 */
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+/* --- (装饰) 右侧悬浮小按钮 --- */
+.side-btn {
+    position: absolute;
+    right: 0;
+    font-size: 10px;
+    color: #fff;
+    padding: 4px 8px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    box-shadow: -2px 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.btn-complain {
+    top: 60%;
+    background: #ff4d4f; /* 红色 */
+}
+.btn-service {
+    top: 80%;
+    background: #b37feb; /* 紫色 */
+}
+
+/* =========================================
+   2. 顶部导航栏 (Header)
+   ========================================= */
+header {
+    background: var(--white);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center;            /* 垂直居中 */
+    box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    position: sticky; /* 吸顶效果 */
+    top: 0;
+    z-index: 99;      /* 确保在普通内容之上 */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 元素间距 */
+}
+
+/* 品牌Logo容器 */
+.logo-box {
+    width: 28px;
+    height: 28px;
+    background: var(--primary-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Logo内部白色圆点装饰 */
+.logo-inner {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.shop-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 客服联系方式标签 */
+.cs-tag {
+    font-size: 10px;
+    color: var(--primary-color);
+    background: #eef4ff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* 订单查询按钮 */
+.search-btn {
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 12px;
+    padding: 6px 15px;
+    border-radius: 20px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 5px rgba(64, 128, 255, 0.3);
+}
+
+/* =========================================
+   3. 通用卡片组件 (Card Component)
+   ========================================= */
+.card {
+    background: var(--white);
+    margin: 10px;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent-orange); /* 左侧橙色装饰条 */
+    line-height: 1;
+}
+
+/* =========================================
+   4. 商家信息模块 (Merchant Info)
+   ========================================= */
+.merchant-row {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* 移除最后一行的下边距 */
+.merchant-row:last-child {
+    margin-bottom: 0;
+}
+
+.icon-blue { color: var(--primary-color); margin-right: 4px; font-weight: bold; }
+.icon-house { margin-right: 4px; }
+.val-verified { color: var(--primary-color); }
+.val-money { color: var(--price-red); }
+
+/* =========================================
+   5. 商品分类模块 (Categories)
+   ========================================= */
+.category-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto; /* 允许横向滚动 */
+    padding-bottom: 5px;
+}
+
+.cat-item {
+    flex: 1;
+    min-width: 130px; /* 防止内容过少时卡片太窄 */
+    padding: 15px 10px;
+    background: #f8f8f8;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s; /* 添加过渡动画 */
+}
+
+/* 分类选中状态 */
+.cat-item.active {
+    background: linear-gradient(135deg, #5ca0fd, #4080ff); /* 渐变背景 */
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(64,128,255,0.3);
+    position: relative;
+}
+
+/* 纯CSS绘制选中状态的右下角对勾背景 */
+.cat-item.active::after {
+    content: '✔';
+    position: absolute;
+    bottom: 0;
+    right: 2px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.3);
+}
+
+/* =========================================
+   6. 商品列表模块 (Products)
+   ========================================= */
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 两列等宽布局 */
+    gap: 10px;
+}
+
+.prod-item {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    position: relative;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+/* 商品选中状态 */
+.prod-item.selected {
+    border-color: var(--primary-color);
+    background-color: #f0f7ff;
+}
+
+/* 选中时的右下角蓝色三角形 */
+.prod-item.selected::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border-bottom: 24px solid var(--primary-color);
+    border-left: 24px solid transparent;
+    border-radius: 0 0 5px 0;
+}
+
+/* 选中时的白色对勾 */
+.prod-item.selected::after {
+    content: '✓';
+    position: absolute;
+    bottom: -2px;
+    right: 2px;
+    color: white;
+    font-size: 10px;
+    z-index: 2;
+}
+
+.prod-name {
+    font-size: 13px;
+    margin-bottom: 5px;
+    height: 36px;
+    overflow: hidden; /* 超过两行隐藏 */
+    line-height: 1.4;
+}
+
+.prod-price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.stock-tag {
+    font-size: 10px;
+    color: #28a745; /* 绿色库存提示 */
+    margin-top: 4px;
+}
+
+/* =========================================
+   7. 表单与说明模块 (Forms & Description)
+   ========================================= */
+.desc-text {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.6;
+}
+
+.warning-box {
+    background: #fffbe6;
+    border: 1px solid #ffe58f;
+    color: #d48806;
+
+    /* 修改点 1：字体变小 (原12px) */
+    font-size: 12px;
+
+    /* 修改点 2：内边距变小 (原8px) */
+    /* 写法说明: 第一个值(4px)是上下间距，第二个值(8px)是左右间距 */
+    padding: 3px 6px;
+
+    /* 修改点 3：上方间距也稍微拉近一点 */
+    margin-top: 8px;
+
+    font-weight: bold;
+    border-radius: 2px; /* 稍微加一点点圆角，看起来更精致 */
+
+    /* --- 新增代码 --- */
+        /* 方案：让宽度紧贴文字内容，不再撑满整行 */
+        width: fit-content;
+
+        /* 如果担心文字太长导致换行不好看，可以加个最大宽度限制 */
+        max-width: 90%;
+}
+
+.input-box {
+    width: 50%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 5px;
+    outline: none;
+}
+
+.input-box:focus {
+    border-color: var(--primary-color); /* 输入框聚焦变蓝 */
+}
+
+.tags-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.tag {
+    background: #f0f0f0;
+    font-size: 10px;
+    padding: 3px 8px;
+    color: var(--text-sub);
+    border-radius: 20px;
+}
+
+/* =========================================
+   支付方式样式修正 (图文组合版)
+   ========================================= */
+
+/* 1. 支付按钮容器基础样式 */
+.pay-item {
+    display: inline-flex;
+    align-items: center;
+    /* justify-content: center;  <-- 【重要】删除或注释掉这一行，让内容靠左排列 */
+
+    padding: 8px 12px; /* 稍微调整内边距 */
+    border: 1px solid #eee;
+    background: #fff;
+    color: #333; /* 文字基本颜色 */
+
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-right: 10px;
+    position: relative;
+    transition: all 0.2s;
+
+    height: 40px;
+    /* min-width: 100px; <-- 可以去掉最小宽度限制，让它随内容撑开，或者设置大一点 */
+    padding-right: 15px; /* 右边稍微多留点空 */
+}
+
+/* 2. 支付 Logo 图片的样式 */
+.pay-logo-img {
+    height: 24px; /* 图片统一高度 */
+    width: auto;
+    display: block;
+    /* 【重要】给图片右侧添加间距，隔开文字 */
+    margin-right: 8px;
+}
+
+/* 3. 新增：支付文字样式 (可选，用于微调字体大小或粗细) */
+.pay-text {
+    font-size: 14px;
+    /* font-weight: 500; */
+}
+
+/* --- 选中状态 (保持不变，确保选中后文字也会变蓝) --- */
+.pay-item.active {
+    border-color: var(--primary-color);
+    background: #f0f7ff;
+    color: var(--primary-color); /* 选中后文字变蓝 */
+}
+
+/* 选中时的右下角小三角 (保持不变) */
+.pay-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border-bottom: 12px solid var(--primary-color);
+    border-left: 12px solid transparent;
+    border-radius: 0 0 3px 0;
+}
+
+/* =========================================
+   8. 底部固定结算栏 (Bottom Bar)
+   ========================================= */
+.bottom-bar {
+    position: fixed; /* 固定定位 */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border-top: 1px solid var(--border-color);
+    padding: 8px 15px;
+    z-index: 100; /* 确保层级最高 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+
+    /* --- 修改点：限制宽度 --- */
+    /* 方案A：根据内容自适应 (推荐，刚好包住按钮和数字) */
+    width: fit-content;
+
+    /* 方案B：如果你想要固定的短宽度，可以用这个 */
+    /* width: 110px; */
+
+    background: #fff;
+    margin-top: 5px; /* 稍微跟上面的商品名拉开点距离 */
+}
+
+.counter span {
+    padding: 5px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #f9f9f9;
+    user-select: none; /* 防止双击选中文本 */
+}
+
+.counter input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+.total-area {
+    text-align: right;
+    margin-right: 10px;
+}
+
+.final-price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.submit-btn {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(64,128,255,0.4);
+}
+
+/* =========================================
+   弹窗样式
+   ========================================= */
+
+/* 1. 遮罩层 (全屏半透明黑底) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 半透明黑色 */
+    z-index: 9999; /* 保证在最上层 */
+
+    /* 使用 Flex 布局让内部的内容居中 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 2. 弹窗内容框 (白色卡片) */
+.modal-content {
+    background: #fff;
+    width: 80%;        /* 宽度占屏幕80% */
+    max-width: 320px;  /* 最大宽度 */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: fadeIn 0.2s ease-out; /* 简单的淡入动画 */
+}
+
+/* 3. 标题 */
+.modal-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* 4. 输入框 */
+.modal-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    box-sizing: border-box; /* 防止padding撑大宽度 */
+    outline: none;
+}
+.modal-input:focus {
+    border-color: #4facfe; /* 聚焦变蓝 */
+}
+
+/* 5. 按钮行 */
+.modal-btn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.btn-confirm {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #fff;
+}
+
+/* 定义一个小动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
